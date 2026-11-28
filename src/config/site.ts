@@ -1,0 +1,35 @@
+export const siteConfig = {
+  name: "Satya Sundaram Helping Hands Foundation",
+
+  description:
+    "Dedicated to uplifting communities through education, healthcare, food support and social initiatives across Hyderabad.",
+
+  url: "https://www.satyasundar.org",
+
+  features: {
+    donationEnabled: false,
+  },
+
+  navigation: [
+    { label: "Home", href: "/" },
+    { label: "About Us", href: "/#about" },
+    { label: "Initiatives", href: "/initiatives/" },
+    { label: "Contact", href: "/contact/" },
+  ],
+
+  contact: {
+    email: "contact@satyasundar.org",
+    phone: "+91 81255 53375",
+    address:
+      "8-2-700, G-3, Srida Anushka Pride, Banjara Hills Road No. 12, Hyderabad, Telangana",
+  },
+
+  socialLinks: {
+    whatsapp: "",
+    facebook:
+      "https://www.facebook.com/people/Satya-Sundar/100091773489047/",
+    instagram: "",
+    youtube:
+      "https://www.youtube.com/@satyasundarhelpinghandsf-zl9le",
+  },
+} as const;
