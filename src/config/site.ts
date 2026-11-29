@@ -4,7 +4,7 @@ export const siteConfig = {
   description:
     "Dedicated to uplifting communities through education, healthcare, food support and social initiatives across Hyderabad.",
 
-  url: "https://www.satyasundar.org",
+  url: "https://www.satyasundar.com",
 
   features: {
     donationEnabled: false,
@@ -18,7 +18,7 @@ export const siteConfig = {
   ],
 
   contact: {
-    email: "contact@satyasundar.org",
+    email: "contact@satyasundar.com",
     phone: "+91 81255 53375",
     address:
       "8-2-700, G-3, Srida Anushka Pride, Banjara Hills Road No. 12, Hyderabad, Telangana",
