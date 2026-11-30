@@ -110,19 +110,7 @@ export default async function AboutSection() {
                 </>
               )}
 
-              {/* Temporary image indicator */}
-              {founder.isPlaceholder && (
-                <span
-                  className="
-                    absolute bottom-4 right-4
-                    rounded-full bg-background
-                    px-3 py-1 text-xs
-                    font-medium text-muted
-                  "
-                >
-                  Preview
-                </span>
-              )}
+              
             </div>
           </figure>
 
@@ -155,7 +143,7 @@ export default async function AboutSection() {
                 text-balance
               "
             >
-              Serving people with kindness, care and respect
+              Serving people with kindness, care and respect.
             </h2>
 
             {/* Introductory quotation */}

@@ -48,21 +48,6 @@ export default async function HeroSection() {
               md:object-cover md:object-center
             "
           />
-
-          {/* Temporary image indicator */}
-          {hero.isPlaceholder && (
-            <span
-              className="
-                absolute right-3 top-3
-                rounded-full bg-background
-                px-3 py-1 text-xs
-                font-medium text-muted
-                md:hidden
-              "
-            >
-              Preview
-            </span>
-          )}
         </div>
       )}
 
@@ -82,21 +67,6 @@ export default async function HeroSection() {
           lg:to-transparent
         "
       />
-
-      {/* Desktop temporary image indicator */}
-      {hero.isPlaceholder && (
-        <span
-          className="
-            absolute right-4 top-4
-            hidden md:inline-block
-            rounded-full bg-background
-            px-3 py-1 text-xs
-            font-medium text-muted
-          "
-        >
-          Preview
-        </span>
-      )}
 
       {/* Content container */}
       <div

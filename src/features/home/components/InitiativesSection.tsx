@@ -155,7 +155,7 @@ export default async function InitiativesSection() {
             sm:grid-cols-2 xl:grid-cols-3
           "
         >
-          {initiatives.map((initiative, index) => (
+          {initiatives.map((initiative) => (
             <article
               key={initiative.id}
               className="
@@ -165,7 +165,7 @@ export default async function InitiativesSection() {
                 bg-surface shadow-card
               "
             >
-              {/* Image and numbered label */}
+              {/* Initiative image */}
               <div className="relative aspect-[16/9] bg-background-alt">
                 <div className="absolute inset-0 overflow-hidden">
                   {initiative.image && (
@@ -186,34 +186,6 @@ export default async function InitiativesSection() {
                     />
                   )}
                 </div>
-
-                {/* Card number */}
-                <span
-                  aria-hidden="true"
-                  className="
-                    absolute left-4 top-4
-                    rounded-full bg-background
-                    px-3 py-2 text-xs
-                    font-bold tracking-wider
-                    text-primary
-                  "
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                {/* Temporary image indicator */}
-                {initiative.isPlaceholder && (
-                  <span
-                    className="
-                      absolute right-4 top-4
-                      rounded-full bg-background
-                      px-3 py-1 text-xs
-                      font-medium text-muted
-                    "
-                  >
-                    Preview
-                  </span>
-                )}
 
                 {/* Overlapping circular icon */}
                 <div
@@ -270,7 +242,7 @@ export default async function InitiativesSection() {
                   {initiative.description}
                 </p>
 
-                {/* Learn more navigation */}
+                {/* View initiative navigation */}
                 <div className="mt-auto pt-4">
                   <Link
                     href={
@@ -278,7 +250,7 @@ export default async function InitiativesSection() {
                         ? `/initiatives/${initiativeConfig[initiative.category].slug}/`
                         : "/gallery/"
                     }
-                    aria-label={`Learn more about ${initiative.title}`}
+                    aria-label={`View initiative: ${initiative.title}`}
                     className="
                       inline-flex min-h-11
                       items-center gap-2
@@ -288,7 +260,7 @@ export default async function InitiativesSection() {
                       hover:underline
                     "
                   >
-                    Learn more
+                    View Initiative
 
                     <span
                       aria-hidden="true"

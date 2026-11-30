@@ -28,8 +28,8 @@ export const siteConfig = {
     whatsapp: "",
     facebook:
       "https://www.facebook.com/people/Satya-Sundar/100091773489047/",
-    instagram: "",
+    instagram: "https://www.instagram.com/satyasundar.helpinghands/",
     youtube:
-      "https://www.youtube.com/@satyasundarhelpinghandsf-zl9le",
+      "https://www.youtube.com/@satyasundar.helpinghands",
   },
 } as const;
