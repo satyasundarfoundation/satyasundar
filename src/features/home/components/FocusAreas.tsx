@@ -1,8 +1,8 @@
 const focusAreas = [
   {
     id: "education",
-    title: "Education",
-    description: "Learning resources",
+    title: "Mission Vidya",
+    description: "School Bags, Books & Learning Support.",
     icon: (
       <>
         <path d="M12 7v14" />
@@ -11,9 +11,21 @@ const focusAreas = [
     ),
   },
   {
+    id: "medical",
+    title: "Medical Camp",
+    description: "Health Check-ups, Screenings & Medical Assistance.",
+    icon: (
+      <>
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <path d="M12 8v8" />
+        <path d="M8 12h8" />
+      </>
+    ),
+  },
+  {
     id: "food",
-    title: "Food",
-    description: "Warm meals & water",
+    title: "Food Seva",
+    description: "Meals & Food Distribution for Those in Need.",
     icon: (
       <>
         <path d="M3 12h18a9 9 0 0 1-18 0Z" />
@@ -25,21 +37,9 @@ const focusAreas = [
     ),
   },
   {
-    id: "medical",
-    title: "Medical",
-    description: "Camps & treatment support",
-    icon: (
-      <>
-        <rect x="3" y="3" width="18" height="18" rx="5" />
-        <path d="M12 8v8" />
-        <path d="M8 12h8" />
-      </>
-    ),
-  },
-  {
     id: "culture",
-    title: "Temples & Culture",
-    description: "Community activities",
+    title: "Temple Welfare",
+    description: "Supporting Temple Services & Spiritual Activities.",
     icon: (
       <>
         <path d="M12 2c-1 3-4 5-4 8a4 4 0 0 0 8 0c0-3-3-5-4-8Z" />
@@ -69,11 +69,11 @@ export default function FocusAreas() {
             <li
               key={area.id}
               className="
-  flex min-w-0 items-center justify-start
-  gap-4 px-gutter
-  lg:border-r lg:border-border
-  lg:last:border-r-0
-"
+                flex min-w-0 items-center justify-start
+                gap-4 px-gutter
+                lg:border-r lg:border-border
+                lg:last:border-r-0
+              "
             >
               {/* Focus area icon */}
               <div
