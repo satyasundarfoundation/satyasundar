@@ -16,34 +16,62 @@ export default async function HeroSection() {
       aria-labelledby="hero-heading"
       className="
         relative isolate flex w-full
-        min-h-[clamp(26rem,32vw,34rem)]
-        items-center overflow-hidden
+        flex-col overflow-hidden
         rounded-none
         border-2 border-accent
-        bg-secondary
+        bg-background
+        md:min-h-[clamp(26rem,32vw,34rem)]
+        md:flex-row md:items-center
+        md:bg-secondary
       "
     >
-      {/* Background photograph */}
+      {/* Hero photograph */}
       {hero.image && (
-        <Image
-          src={hero.image}
-          alt={hero.imageAlt}
-          fill
-          preload
-          sizes="100vw"
+        <div
           className="
-            -z-20 object-cover
-            object-[65%_center]
-            md:object-center
+            relative w-full
+            md:absolute md:inset-0 md:-z-20
           "
-        />
+        >
+          <Image
+            src={hero.image}
+            alt={hero.imageAlt}
+            width={1920}
+            height={1080}
+            preload
+            sizes="100vw"
+            className="
+              block h-auto w-full
+              object-contain
+              md:absolute md:inset-0
+              md:h-full md:w-full
+              md:object-cover md:object-center
+            "
+          />
+
+          {/* Temporary image indicator */}
+          {hero.isPlaceholder && (
+            <span
+              className="
+                absolute right-3 top-3
+                rounded-full bg-background
+                px-3 py-1 text-xs
+                font-medium text-muted
+                md:hidden
+              "
+            >
+              Preview
+            </span>
+          )}
+        </div>
       )}
 
-      {/* Responsive gradient overlay */}
+      {/* Desktop gradient overlay */}
       <div
         aria-hidden="true"
         className="
           absolute inset-0 -z-10
+          hidden md:block
           bg-linear-to-r
           from-[#1d2d08]/98
           via-[#1d2d08]/90
@@ -55,11 +83,12 @@ export default async function HeroSection() {
         "
       />
 
-      {/* Temporary image indicator */}
+      {/* Desktop temporary image indicator */}
       {hero.isPlaceholder && (
         <span
           className="
             absolute right-4 top-4
+            hidden md:inline-block
             rounded-full bg-background
             px-3 py-1 text-xs
             font-medium text-muted
@@ -73,16 +102,20 @@ export default async function HeroSection() {
       <div
         className="
           mx-auto w-full max-w-[1920px]
-          px-[clamp(1.5rem,4.5vw,6rem)]
-          py-[clamp(2rem,3vw,3.5rem)]
+          px-5 py-6
+          text-center
+          md:px-[clamp(1.5rem,4.5vw,6rem)]
+          md:py-[clamp(2rem,3vw,3.5rem)]
+          md:text-left
         "
       >
-        <div className="w-full max-w-[46rem] lg:max-w-[48%]">
-          {/* Introductory text */}
+        <div className="w-full md:max-w-[46rem] lg:max-w-[48%]">
+          {/* Introductory text - desktop only */}
           <p
             className="
               mb-[clamp(1rem,2vw,1.75rem)]
-              flex items-center gap-3
+              hidden items-center gap-3
+              md:flex
               font-serif font-medium
               italic text-accent
               text-[clamp(1rem,1.6vw,1.75rem)]
@@ -104,18 +137,22 @@ export default async function HeroSection() {
           <h1
             id="hero-heading"
             className="
-              font-serif font-bold
-              text-[clamp(2rem,3.5vw,3.75rem)]
+              font-heading font-bold
+              text-[clamp(1.5rem,5.5vw,2rem)]
               leading-[1.12]
-              tracking-tight text-background
+              tracking-tight text-secondary
               text-balance
+              md:font-serif
+              md:text-[clamp(2rem,3.5vw,3.75rem)]
+              md:text-background
             "
           >
             {hero.heading}{" "}
             <span
               className="
-                font-serif font-bold
-                italic text-accent
+                font-heading font-bold
+                text-accent
+                md:font-serif md:italic
               "
             >
               {hero.highlightedHeading}
@@ -125,10 +162,14 @@ export default async function HeroSection() {
           {/* Supporting description */}
           <p
             className="
-              mt-[clamp(1.25rem,2vw,2rem)]
+              mx-auto mt-4
               max-w-[38rem]
-              text-[clamp(1rem,1.2vw,1.25rem)]
-              leading-relaxed text-background/95
+              text-sm leading-relaxed
+              text-foreground
+              md:mx-0
+              md:mt-[clamp(1.25rem,2vw,2rem)]
+              md:text-[clamp(1rem,1.2vw,1.25rem)]
+              md:text-background/95
             "
           >
             {hero.description}
@@ -137,9 +178,11 @@ export default async function HeroSection() {
           {/* Call-to-action links */}
           <div
             className="
-              mt-[clamp(1.25rem,2vw,2rem)]
-              flex flex-col gap-4
-              sm:flex-row sm:flex-wrap
+              mt-5
+              flex flex-col items-center gap-4
+              md:mt-[clamp(1.25rem,2vw,2rem)]
+              md:flex-row md:flex-wrap
+              md:items-stretch
             "
           >
             {/* Donate Now */}
@@ -181,14 +224,18 @@ export default async function HeroSection() {
               href="/initiatives/"
               className="
                 inline-flex w-full
-                min-h-14 items-center justify-center
+                min-h-12 items-center justify-center
                 gap-3 rounded-full
-                border border-background/80
-                px-6 py-4
+                border border-secondary
+                bg-secondary px-6 py-3
                 text-center font-semibold text-background
                 text-[clamp(0.875rem,1vw,1.125rem)]
-                transition-colors hover:bg-background/10
-                sm:w-auto lg:px-8
+                transition-colors hover:bg-primary
+                md:w-auto md:min-h-14
+                md:border-background/80
+                md:bg-transparent md:py-4
+                md:hover:bg-background/10
+                lg:px-8
               "
             >
               Explore Our Initiatives
