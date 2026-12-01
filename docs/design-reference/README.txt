@@ -1,4 +1,4 @@
-SATYA SUNDAR HELPING HANDS FOUNDATION | HOMEPAGE UX
+SATYA SUNDARAM HELPING HANDS FOUNDATION | HOMEPAGE UX
 
 Source: supplied 43.5-second desktop homepage recording. Browser chrome was cropped. Overlapping frames were joined for sections taller than the recorded viewport. The PNGs preserve the recorded colors, layout, copy, and photographs.
 
