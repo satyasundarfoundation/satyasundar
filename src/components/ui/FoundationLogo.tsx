@@ -39,7 +39,7 @@ export default function FoundationLogo({
           "
           className="
             block h-auto
-            w-[clamp(12rem,20vw,20rem)]
+            w-[clamp(9rem,15vw,15rem)]
             max-w-full object-contain
           "
         />

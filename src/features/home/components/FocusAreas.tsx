@@ -2,7 +2,10 @@ const focusAreas = [
   {
     id: "education",
     title: "Mission Vidya",
-    description: "School Bags, Books & Learning Support.",
+    description: [
+      "School Bags, Books &",
+      "Learning Support.",
+    ],
     icon: (
       <>
         <path d="M12 7v14" />
@@ -13,7 +16,10 @@ const focusAreas = [
   {
     id: "medical",
     title: "Medical Camp",
-    description: "Health Check-ups, Screenings & Medical Assistance.",
+    description: [
+      "Health Check-ups, Screenings",
+      "& Medical Assistance.",
+    ],
     icon: (
       <>
         <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -25,7 +31,10 @@ const focusAreas = [
   {
     id: "food",
     title: "Food Seva",
-    description: "Meals & Food Distribution for Those in Need.",
+    description: [
+      "Meals & Food Distribution",
+      "for Those in Need.",
+    ],
     icon: (
       <>
         <path d="M3 12h18a9 9 0 0 1-18 0Z" />
@@ -39,7 +48,10 @@ const focusAreas = [
   {
     id: "culture",
     title: "Temple Welfare",
-    description: "Supporting Temple Services & Spiritual Activities.",
+    description: [
+      "Supporting Temple Services",
+      "& Spiritual Activities.",
+    ],
     icon: (
       <>
         <path d="M12 2c-1 3-4 5-4 8a4 4 0 0 0 8 0c0-3-3-5-4-8Z" />
@@ -52,37 +64,48 @@ const focusAreas = [
 
 export default function FocusAreas() {
   return (
-    <section
-      aria-label="Our focus areas"
-      className="w-full bg-background"
-    >
-      <div className="w-full py-5">
+   <section
+  aria-label="Our focus areas"
+  className="w-full bg-background"
+>
+      <div
+        className="
+          mx-auto w-full max-w-[1920px]
+          px-3 py-4
+          sm:px-4
+          xl:px-5
+        "
+      >
         <ul
           className="
             grid w-full grid-cols-1
-            gap-y-5
+            gap-y-4
             min-[480px]:grid-cols-2
-            lg:grid-cols-4
+            xl:grid-cols-4
+            xl:gap-y-0
           "
         >
           {focusAreas.map((area) => (
             <li
               key={area.id}
               className="
-                flex min-w-0 items-center justify-start
-                gap-4 px-gutter
-                lg:border-r lg:border-border
-                lg:last:border-r-0
+                flex min-w-0 items-start
+                justify-start
+                gap-3 px-3 py-2
+                xl:gap-[clamp(0.75rem,1vw,1.25rem)]
+                xl:px-[clamp(0.75rem,1vw,1.25rem)]
+                xl:border-r xl:border-border
+                xl:last:border-r-0
               "
             >
               {/* Focus area icon */}
               <div
                 className="
-                  flex shrink-0
+                  flex shrink-0 self-center
                   items-center justify-center
                   rounded-full bg-primary
                   text-background
-                  size-[clamp(2.75rem,3vw,3.5rem)]
+                  size-[clamp(2.75rem,3.2vw,3.75rem)]
                 "
               >
                 <svg
@@ -101,7 +124,7 @@ export default function FocusAreas() {
               </div>
 
               {/* Focus area content */}
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <h3
                   className="
                     font-bold leading-snug
@@ -115,13 +138,19 @@ export default function FocusAreas() {
 
                 <p
                   className="
-                    mt-1 leading-relaxed
+                    mt-1 leading-[1.5]
                     text-muted
                     text-[clamp(0.875rem,0.9vw,1rem)]
                     wrap-break-word
                   "
                 >
-                  {area.description}
+                  <span className="block">
+                    {area.description[0]}
+                  </span>
+
+                  <span className="block">
+                    {area.description[1]}
+                  </span>
                 </p>
               </div>
             </li>
