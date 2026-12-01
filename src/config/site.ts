@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: "Satya Sundaram Helping Hands Foundation",
+  name: "Satya Sundar Helping Hands Foundation",
 
   description:
     "Dedicated to uplifting communities through education, healthcare, food support and social initiatives across Hyderabad.",
