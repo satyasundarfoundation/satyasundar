@@ -24,7 +24,7 @@ export default function HomePage() {
       <InitiativesSection />
       <AboutSection />
       <MissionVisionSection />
-      {/* <ImpactSection /> */}
+      <ImpactSection />
       {/* <RecentActivitiesSection /> */}
     </main>
   );
