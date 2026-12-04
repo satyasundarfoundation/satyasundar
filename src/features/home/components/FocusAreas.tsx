@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const focusAreas = [
   {
     id: "education",
@@ -6,12 +8,7 @@ const focusAreas = [
       "School Bags, Books &",
       "Learning Support.",
     ],
-    icon: (
-      <>
-        <path d="M12 7v14" />
-        <path d="M3 5h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v14h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z" />
-      </>
-    ),
+    icon: "/images/icons/initiatives/mission-vidya.png",
   },
   {
     id: "medical",
@@ -20,13 +17,7 @@ const focusAreas = [
       "Health Check-ups, Screenings",
       "& Medical Assistance.",
     ],
-    icon: (
-      <>
-        <rect x="3" y="3" width="18" height="18" rx="5" />
-        <path d="M12 8v8" />
-        <path d="M8 12h8" />
-      </>
-    ),
+    icon: "/images/icons/initiatives/medical-camp.png",
   },
   {
     id: "food",
@@ -35,15 +26,7 @@ const focusAreas = [
       "Meals & Food Distribution",
       "for Those in Need.",
     ],
-    icon: (
-      <>
-        <path d="M3 12h18a9 9 0 0 1-18 0Z" />
-        <path d="M8 21h8" />
-        <path d="M8 3c2 2-2 4 0 6" />
-        <path d="M12 3c2 2-2 4 0 6" />
-        <path d="M16 3c2 2-2 4 0 6" />
-      </>
-    ),
+    icon: "/images/icons/initiatives/food-seva.png",
   },
   {
     id: "culture",
@@ -52,22 +35,16 @@ const focusAreas = [
       "Supporting Temple Services",
       "& Spiritual Activities.",
     ],
-    icon: (
-      <>
-        <path d="M12 2c-1 3-4 5-4 8a4 4 0 0 0 8 0c0-3-3-5-4-8Z" />
-        <path d="M3 16h18a9 9 0 0 1-18 0Z" />
-        <path d="M8 22h8" />
-      </>
-    ),
+    icon: "/images/icons/initiatives/temple-welfare.png",
   },
 ] as const;
 
 export default function FocusAreas() {
   return (
-   <section
-  aria-label="Our focus areas"
-  className="w-full bg-background"
->
+    <section
+      aria-label="Our focus areas"
+      className="w-full bg-background"
+    >
       <div
         className="
           mx-auto w-full max-w-[1920px]
@@ -101,26 +78,19 @@ export default function FocusAreas() {
               {/* Focus area icon */}
               <div
                 className="
-                  flex shrink-0 self-center
-                  items-center justify-center
-                  rounded-full bg-primary
-                  text-background
+                  relative shrink-0 self-center
+                  overflow-hidden rounded-full
+                  bg-background
                   size-[clamp(2.75rem,3.2vw,3.75rem)]
                 "
               >
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  {area.icon}
-                </svg>
+                <Image
+                  src={area.icon}
+                  alt=""
+                  fill
+                  sizes="60px"
+                  className="rounded-full object-contain"
+                />
               </div>
 
               {/* Focus area content */}
