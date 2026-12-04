@@ -8,67 +8,31 @@ import {
 const initiativeConfig = {
   Education: {
     slug: "mission-vidya",
-    icon: (
-      <>
-        <path d="M12 7v14" />
-        <path d="M3 5h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v14h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z" />
-      </>
-    ),
+    icon: "/images/icons/initiatives/mission-vidya.png",
   },
   Healthcare: {
     slug: "healthcare",
-    icon: (
-      <>
-        <rect x="3" y="3" width="18" height="18" rx="5" />
-        <path d="M12 8v8" />
-        <path d="M8 12h8" />
-      </>
-    ),
+    icon: "/images/icons/initiatives/medical-camp.png",
   },
   "Food Support": {
     slug: "food-distribution",
-    icon: (
-      <>
-        <path d="M3 12h18a9 9 0 0 1-18 0Z" />
-        <path d="M8 21h8" />
-        <path d="M8 3c2 2-2 4 0 6" />
-        <path d="M12 3c2 2-2 4 0 6" />
-        <path d="M16 3c2 2-2 4 0 6" />
-      </>
-    ),
+    icon: "/images/icons/initiatives/food-seva.png",
   },
   "Women Empowerment": {
     slug: "women-empowerment",
-    icon: (
-      <>
-        <circle cx="12" cy="8" r="5" />
-        <path d="M12 13v9" />
-        <path d="M8 18h8" />
-      </>
-    ),
+    icon: "/images/icons/initiatives/women-empowerment.png",
   },
   "Martial Arts": {
     slug: "martial-arts",
-    icon: (
-      <>
-        <path d="M12 3 4 6v6c0 5 4 8 8 10 4-2 8-5 8-10V6z" />
-        <path d="m9 12 2 2 4-4" />
-      </>
-    ),
+    icon: "/images/icons/initiatives/temple-welfare.png",
   },
   Culture: {
     slug: "cultural-activities",
-    icon: (
-      <>
-        <path d="M12 2c-1 3-4 5-4 8a4 4 0 0 0 8 0c0-3-3-5-4-8Z" />
-        <path d="M3 16h18a9 9 0 0 1-18 0Z" />
-        <path d="M8 22h8" />
-      </>
-    ),
+    icon: "/images/icons/initiatives/sports-athletics.png",
   },
 } satisfies Record<
   Initiative["category"],
-  { slug: string; icon: React.ReactNode }
+  { slug: string; icon: string }
 >;
 
 export default async function InitiativesSection() {
@@ -155,124 +119,125 @@ export default async function InitiativesSection() {
             sm:grid-cols-2 xl:grid-cols-3
           "
         >
-          {initiatives.map((initiative) => (
-            <article
-              key={initiative.id}
-              className="
-                group flex min-w-0 flex-col
-                overflow-hidden rounded-card
-                border border-border
-                bg-surface shadow-card
-              "
-            >
-              {/* Initiative image */}
-              <div className="relative aspect-[16/9] bg-background-alt">
-                <div className="absolute inset-0 overflow-hidden">
-                  {initiative.image && (
-                    <Image
-                      src={initiative.image}
-                      alt={initiative.imageAlt || initiative.title}
-                      fill
-                      sizes="
-                        (min-width: 1280px) 33vw,
-                        (min-width: 640px) 50vw,
-                        100vw
-                      "
-                      className="
-                        object-cover object-center
-                        transition-transform duration-500
-                        group-hover:scale-105
-                      "
-                    />
-                  )}
-                </div>
+          {initiatives.map((initiative) => {
+            const config = initiativeConfig[initiative.category];
 
-                {/* Overlapping circular icon */}
-                <div
-                  className="
-                    absolute bottom-0 right-5
-                    flex translate-y-1/2
-                    items-center justify-center
-                    size-[clamp(3rem,3.5vw,4rem)]
-                    rounded-full border-4 border-surface
-                    bg-primary text-background
-                  "
-                >
-                  <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    {initiativeConfig[initiative.category]?.icon}
-                  </svg>
-                </div>
-              </div>
-
-              {/* Card content */}
-              <div
+            return (
+              <article
+                key={initiative.id}
                 className="
-                  flex flex-1 flex-col
-                  px-[clamp(1.25rem,2vw,2.25rem)]
-                  pb-6 pt-10
+                  group flex min-w-0 flex-col
+                  overflow-hidden rounded-card
+                  border border-border
+                  bg-surface shadow-card
                 "
               >
-                <h3
+                {/* Initiative image */}
+                <div className="relative aspect-[16/9] bg-background-alt">
+                  <div className="absolute inset-0 overflow-hidden">
+                    {initiative.image && (
+                      <Image
+                        src={initiative.image}
+                        alt={initiative.imageAlt || initiative.title}
+                        fill
+                        sizes="
+                          (min-width: 1280px) 33vw,
+                          (min-width: 640px) 50vw,
+                          100vw
+                        "
+                        className="
+                          object-cover object-center
+                          transition-transform duration-500
+                          group-hover:scale-105
+                        "
+                      />
+                    )}
+                  </div>
+
+                  {/* Foundation branded initiative logo */}
+  {config?.icon && (
+  <div
+    className="
+      absolute bottom-0 right-5
+      z-10 translate-y-1/2
+      size-[clamp(2.8rem,3.6vw,4rem)]
+      overflow-hidden rounded-full
+      border-4 border-surface
+      bg-background
+      shadow-[0_5px_12px_rgba(62,73,42,0.25)]
+    "
+  >
+    <Image
+      src={config.icon}
+      alt=""
+      fill
+      sizes="64px"
+      className="rounded-full object-contain"
+    />
+  </div>
+)}
+                </div>
+
+                {/* Card content */}
+                <div
                   className="
-                    text-[clamp(1.125rem,1.4vw,1.625rem)]
-                    font-bold leading-snug
-                    text-primary
-                    wrap-break-word
+                    flex flex-1 flex-col
+                    px-[clamp(1.25rem,2vw,2.25rem)]
+                    pb-6 pt-12
                   "
                 >
-                  {initiative.title}
-                </h3>
-
-                <p
-                  className="
-                    mt-3 text-sm leading-relaxed
-                    text-muted sm:text-base
-                  "
-                >
-                  {initiative.description}
-                </p>
-
-                {/* View initiative navigation */}
-                <div className="mt-auto pt-4">
-                  <Link
-                    href={
-                      initiativeConfig[initiative.category]
-                        ? `/initiatives/${initiativeConfig[initiative.category].slug}/`
-                        : "/gallery/"
-                    }
-                    aria-label={`View initiative: ${initiative.title}`}
+                  <h3
                     className="
-                      inline-flex min-h-11
-                      items-center gap-2
-                      text-sm font-medium text-primary
-                      transition-colors
-                      hover:text-primary
-                      hover:underline
+                      text-[clamp(1.125rem,1.4vw,1.625rem)]
+                      font-bold leading-snug
+                      text-primary
+                      wrap-break-word
                     "
                   >
-                    View Initiative
+                    {initiative.title}
+                  </h3>
 
-                    <span
-                      aria-hidden="true"
-                      className="text-accent"
+                  <p
+                    className="
+                      mt-3 text-sm leading-relaxed
+                      text-muted sm:text-base
+                    "
+                  >
+                    {initiative.description}
+                  </p>
+
+                  {/* View initiative navigation */}
+                  <div className="mt-auto pt-4">
+                    <Link
+                      href={
+                        config
+                          ? `/initiatives/${config.slug}/`
+                          : "/gallery/"
+                      }
+                      aria-label={`View initiative: ${initiative.title}`}
+                      className="
+                        inline-flex min-h-11
+                        items-center gap-2
+                        text-sm font-medium text-primary
+                        transition-colors
+                        hover:text-primary
+                        hover:underline
+                      "
                     >
-                      &rarr;
-                    </span>
-                  </Link>
+                      View Initiative
+
+                      <span
+                        aria-hidden="true"
+                        className="text-accent"
+                      >
+                        &rarr;
+                      </span>
+                    </Link>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

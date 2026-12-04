@@ -1,4 +1,4 @@
-# Satya Sundaram Helping Hands Foundation
+# Satya Sundar Helping Hands Foundation
 
 ## 1. Project Objective
 
