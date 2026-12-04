@@ -176,21 +176,21 @@ export default function Header() {
 
   const renderDonateLink = () => (
     <Link
-      href="/contact/"
-      onClick={() => handleNavigation("/contact/")}
+      href="/donate/"
+      onClick={() => handleNavigation("/donate/")}
       className="
-        inline-flex min-h-12 shrink-0
+        inline-flex min-h-11 shrink-0
         items-center justify-center
         gap-2 rounded-full bg-accent
-        px-6 py-3 text-sm font-semibold
+        px-5 py-2 text-base font-medium
         text-secondary
+        whitespace-nowrap
         transition-colors hover:brightness-95
-        2xl:min-h-14 2xl:px-8 2xl:text-base
       "
     >
       <svg
-        width="20"
-        height="20"
+        width="18"
+        height="18"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -198,6 +198,7 @@ export default function Header() {
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
+        className="shrink-0"
       >
         <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z" />
       </svg>

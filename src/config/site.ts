@@ -7,7 +7,7 @@ export const siteConfig = {
   url: "https://www.satyasundar.com",
 
   features: {
-    donationEnabled: false,
+    donationEnabled: true,
   },
 
   navigation: [
