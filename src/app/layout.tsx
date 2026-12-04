@@ -44,6 +44,20 @@ export const metadata: Metadata = {
 
   applicationName: siteConfig.name,
 
+  icons: {
+    icon: [
+      {
+        url: "/favicon.png",
+        sizes: "192x192",
+        type: "image/png",
+      },
+      {
+        url: "/favicon.ico",
+        type: "image/x-icon",
+      },
+    ],
+  },
+
   robots: {
     index: true,
     follow: true,
