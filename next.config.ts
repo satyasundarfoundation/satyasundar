@@ -4,7 +4,7 @@ import path from "node:path";
 
 const nextConfig: NextConfig = {
   output: "export",
-
+ devIndicators: false,
   trailingSlash: true,
 
   images: {
