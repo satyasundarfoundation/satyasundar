@@ -116,8 +116,8 @@ export default function Footer() {
             grid grid-cols-1
             gap-[clamp(2rem,4vw,5rem)]
             py-[clamp(3rem,6vw,7rem)]
-            sm:grid-cols-2
-            xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1.2fr)]
+sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]
+    xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1.5fr)]
           "
         >
           {/* Foundation information */}
