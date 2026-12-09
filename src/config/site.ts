@@ -18,7 +18,7 @@ export const siteConfig = {
   ],
 
   contact: {
-    email: "contact@satyasundar.com",
+email: "satyasundarhelpinghands@gmail.com",
     phone: "+91 81255 53375",
     address:
       "8-2-700, G-3, Srida Anushka Pride, Banjara Hills Road No. 12, Hyderabad, Telangana",
