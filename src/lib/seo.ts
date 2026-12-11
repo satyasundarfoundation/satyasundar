@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 
 import { siteConfig } from "@/config/site";
@@ -7,6 +6,8 @@ interface PageMetadataOptions {
   title?: string;
   description?: string;
   path: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 const socialImage = {
@@ -20,10 +21,19 @@ export function createPageMetadata({
   title,
   description = siteConfig.description,
   path,
+  image,
+  imageAlt,
 }: PageMetadataOptions): Metadata {
   const socialTitle = title
     ? `${title} | ${siteConfig.name}`
     : siteConfig.name;
+
+  const selectedImage = image
+    ? {
+        url: image,
+        alt: imageAlt || title || siteConfig.name,
+      }
+    : socialImage;
 
   return {
     title: title ?? siteConfig.name,
@@ -40,14 +50,14 @@ export function createPageMetadata({
       title: socialTitle,
       description,
       url: path,
-      images: [socialImage],
+      images: [selectedImage],
     },
 
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
       description,
-      images: [socialImage.url],
+      images: [selectedImage.url],
     },
   };
 }

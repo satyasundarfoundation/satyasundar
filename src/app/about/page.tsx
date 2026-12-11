@@ -6,7 +6,7 @@ import { createPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
 import { getFounder } from "@/features/about/services/founderService";
 import { getInitiatives } from "@/features/initiatives/services/initiativeService";
-
+import LatestNewsSection from "@/features/news/components/LatestNewsSection";
 export const metadata = createPageMetadata({
   title: "Our Story",
   description: `Discover the story, founder and community initiatives of ${siteConfig.name}.`,
@@ -601,17 +601,22 @@ export default async function AboutPage() {
               </p>
             </div>
 
-            <blockquote
-              className="
-                mt-3 rounded-xl bg-primary
-                px-4 py-2 text-center
-                font-serif italic text-white
-                text-[clamp(1rem,1.6vw,1.25rem)]
-              "
-            >
-              “Together for Education, Care &amp; Change.”
-            </blockquote>
           </section>
+
+          {/* News & Media Coverage */}
+          <LatestNewsSection />
+
+          {/* Foundation guiding message */}
+          <blockquote
+            className="
+              mt-3 rounded-xl bg-primary
+              px-4 py-2 text-center
+              font-serif italic text-white
+              text-[clamp(1rem,1.6vw,1.25rem)]
+            "
+          >
+            “Together for Education, Care &amp; Change.”
+          </blockquote>
         </div>
 
         {/* Back navigation */}

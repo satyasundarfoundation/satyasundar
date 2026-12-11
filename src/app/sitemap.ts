@@ -1,10 +1,13 @@
 import type { MetadataRoute } from "next";
 
 import { siteConfig } from "@/config/site";
+import { getNewsSlugs } from "@/lib/news";
 
 export const dynamic = "force-static";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const newsSlugs = await getNewsSlugs();
+
   const paths = [
     "/",
     "/about/",
@@ -17,6 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/initiatives/women-empowerment/",
     "/initiatives/martial-arts/",
     "/initiatives/cultural-activities/",
+    "/news/",
+    ...newsSlugs.map((slug) => `/news/${slug}/`),
   ];
 
   return paths.map((path) => ({
