@@ -20,13 +20,7 @@ export default async function LatestNewsSection() {
       "
     >
       {/* Section heading */}
-      <div
-        className="
-          relative overflow-hidden
-          rounded-lg bg-primary
-          px-4 py-3 sm:px-6
-        "
-      >
+      <div className="relative overflow-hidden rounded-lg bg-linear-to-r from-secondary to-primary px-4 py-3 sm:px-6">
         <h2
           id="news-and-media-heading"
           className="
